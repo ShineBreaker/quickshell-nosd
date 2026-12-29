@@ -15,7 +15,7 @@ Please make this descriptive enough to identify your specific package, for examp
 - `Nixpkgs`
 - `Fedora COPR (errornointernet/quickshell)`
 
-This fork defaults `CRASHREPORT_URL` to the nosDshell issue tracker in
+This fork defaults `CRASHREPORT_URL` to this repository's issue tracker in
 `CMakeLists.txt`. Packagers may override it with `-DCRASHREPORT_URL=...`; the
 runtime `QS_CRASHREPORT_URL` environment variable also takes precedence when
 supported by the crash handler.

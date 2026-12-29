@@ -9,9 +9,9 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 set(QS_BUILD_OPTIONS "")
 
-# Fork default: keep crash reports in the nosDshell issue tracker. Packagers
+# Fork default: keep crash reports in this fork's issue tracker. Packagers
 # can still override this with -DCRASHREPORT_URL=... or QS_CRASHREPORT_URL.
-set(CRASHREPORT_URL "https://github.com/nosDshell/quickshell-nosd/issues/new?template=crash2.yml" CACHE STRING "Bugreport URL")
+set(CRASHREPORT_URL "https://github.com/ShineBreaker/quickshell-nosd/issues/new?template=crash2.yml" CACHE STRING "Bugreport URL")
 
 function(boption VAR NAME DEFAULT)
 	cmake_parse_arguments(PARSE_ARGV 3 arg "" "REQUIRES" "")
