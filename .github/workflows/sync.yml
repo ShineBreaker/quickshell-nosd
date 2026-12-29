@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@v4
         id: checkout
         with:
-          ref: master
+          ref: main
           fetch-depth: 0
           persist-credentials: true
           # PAT（repo + workflow）才能推送 .github/workflows/ 的改动；未配置则用 GITHUB_TOKEN。
@@ -76,7 +76,7 @@ jobs:
       - name: Push (fast-forward only)
         id: push
         if: steps.sync.outputs.synced == 'true'
-        run: git push --ff-only origin master
+        run: git push --ff-only origin main
 
       - name: Open issue on failure
         if: failure()
@@ -147,7 +147,7 @@ jobs:
             printf '%s\n' "- 检出（checkout）：$(outcome_zh "${CHECKOUT_OUTCOME:-}")"
             printf '%s\n' "- 配置身份：$(outcome_zh "${IDENTITY_OUTCOME:-}")"
             printf '%s\n' "- 同步脚本（scripts/sync-upstream.sh）：$(outcome_zh "${SYNC_OUTCOME:-}")，退出码 ${sync_status:-未知}"
-            printf '%s\n' "- 推送 master：$(outcome_zh "${PUSH_OUTCOME:-}")"
+            printf '%s\n' "- 推送 main：$(outcome_zh "${PUSH_OUTCOME:-}")"
             printf '%s\n' ""
             printf '%s\n' "## 运行记录"
             printf '%s\n' "$run_url"
@@ -155,7 +155,7 @@ jobs:
             printf '%s\n' "## 上游"
             printf '%s\n' "- 仓库：\`${upstream_repo}\`"
             printf '%s\n' "- 分支：\`${upstream_branch}\`"
-            printf '%s\n' "- 本仓库分支：\`master\`"
+            printf '%s\n' "- 本仓库分支：\`main\`"
             printf '%s\n' "- 方式：按 \`.github/upstream-sync-base\` 逐条 cherry-pick（见 \`scripts/sync-upstream.sh\`）"
             printf '%s\n' ""
             printf '%s\n' "## 冲突文件"
@@ -169,16 +169,16 @@ jobs:
             printf '%s\n' "## 本地修复"
             printf '%s\n' '```bash'
             printf '%s\n' "git fetch origin"
-            printf '%s\n' "git checkout master"
-            printf '%s\n' "git pull --ff-only origin master"
+            printf '%s\n' "git checkout main"
+            printf '%s\n' "git pull --ff-only origin main"
             printf '%s\n' "git remote add upstream https://github.com/${upstream_repo}.git 2>/dev/null || git remote set-url upstream https://github.com/${upstream_repo}.git"
             printf '%s\n' "git fetch upstream ${upstream_branch}"
             printf '%s\n' "DRY_RUN=1 scripts/sync-upstream.sh"
             printf '%s\n' "scripts/sync-upstream.sh"
-            printf '%s\n' "git push origin master"
+            printf '%s\n' "git push origin main"
             printf '%s\n' '```'
             printf '%s\n' ""
-            printf '%s\n' "若脚本在某条提交上报冲突并回滚：对该上游提交手动 \`git cherry-pick\`，解决冲突后提交，把 \`.github/upstream-sync-base\` 更新为本次 \`upstream/${upstream_branch}\` 的完整 SHA，再推送 \`master\`。"
+            printf '%s\n' "若脚本在某条提交上报冲突并回滚：对该上游提交手动 \`git cherry-pick\`，解决冲突后提交，把 \`.github/upstream-sync-base\` 更新为本次 \`upstream/${upstream_branch}\` 的完整 SHA，再推送 \`main\`。"
             printf '%s\n' ""
             printf '%s\n' "若日志报告上游 HEAD 长期未推进：先检查 \`${upstream_repo}\` 的 \`${upstream_branch}\` 镜像是否停更。确认上游状态正常后，手动运行本工作流并勾选 \`acknowledge_stale\`；日常任务保留停滞守卫。"
             printf '%s\n' ""
