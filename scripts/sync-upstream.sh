@@ -7,7 +7,7 @@
 # 安全性：启动前要求工作区完全干净（含暂存区），因此回滚用的
 #         git reset --hard 只会丢弃脚本自己产生的 cherry-pick 状态。
 # 用法：
-#   scripts/sync-upstream.sh            # 正常同步（提交到本地 master，不推送）
+#   scripts/sync-upstream.sh            # 正常同步（提交到本地 main，不推送）
 #   DRY_RUN=1 scripts/sync-upstream.sh  # 演练：只输出计划，不改任何状态
 #   STALE_AFTER_SECONDS=...             # 允许上游 HEAD 停滞的秒数；CI 默认 14 天
 #   SKIP_STALE_CHECK=1                  # 仅用于演练/维护，不改变正常同步行为
@@ -19,7 +19,7 @@ cd "$REPO_ROOT"
 UPSTREAM_URL="https://github.com/quickshell-mirror/quickshell.git"
 UPSTREAM_REMOTE="upstream"
 UPSTREAM_REF="master"
-FORK_BRANCH="master"
+FORK_BRANCH="main"
 BASE_FILE=".github/upstream-sync-base"
 BOT_NAME="github-actions[bot]"
 BOT_EMAIL="41898282+github-actions[bot]@users.noreply.github.com"
