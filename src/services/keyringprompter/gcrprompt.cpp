@@ -1,14 +1,20 @@
 #include "gcrprompt.hpp"
 
 #include <gio/gio.h>
+#include <glib-object.h>
 #include <glib.h>
+#include <glib/gmacros.h>
+#include <span>
+
+#pragma push_macro("signals")
+#undef signals
+#include <gcr/gcr-prompt.h>
+#pragma pop_macro("signals")
 
 #include "keyringprompter.hpp"
 
 // This is GObject code, named after GObject conventions on purpose.
 // NOLINTBEGIN(readability-identifier-naming,misc-use-anonymous-namespace)
-
-using qs::service::keyringprompter::KeyringPrompter;
 
 struct _QsGcrPrompt {
 	GObject parent_instance;
@@ -79,13 +85,13 @@ static void qs_gcr_prompt_init(QsGcrPrompt* self) {
 
 	guint count = 0;
 	auto** specs = qs_gcr_prompt_interface_properties(&count);
-	for (guint i = 0; i < count; i++) {
+	for (auto* spec : std::span(specs, count)) {
 		auto* value = g_new0(GValue, 1);
-		g_value_init(value, specs[i]->value_type);
-		g_param_value_set_default(specs[i], value);
-		g_hash_table_insert(self->properties, g_strdup(specs[i]->name), value);
+		g_value_init(value, spec->value_type);
+		g_param_value_set_default(spec, value);
+		g_hash_table_insert(self->properties, g_strdup(spec->name), value);
 	}
-	g_free(specs);
+	g_free(static_cast<gpointer>(specs));
 }
 
 static void qs_gcr_prompt_dispose(GObject* object) {
@@ -127,10 +133,11 @@ static void qs_gcr_prompt_class_init(QsGcrPromptClass* klass) {
 	// each one is overridden instead.
 	guint count = 0;
 	auto** specs = qs_gcr_prompt_interface_properties(&count);
-	for (guint i = 0; i < count; i++) {
-		g_object_class_override_property(objectClass, i + 1, specs[i]->name);
+	guint propertyId = 1;
+	for (auto* spec : std::span(specs, count)) {
+		g_object_class_override_property(objectClass, propertyId++, spec->name);
 	}
-	g_free(specs);
+	g_free(static_cast<gpointer>(specs));
 }
 
 static void qs_gcr_prompt_password_async(

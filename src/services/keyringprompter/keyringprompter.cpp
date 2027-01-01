@@ -1,11 +1,23 @@
 #include "keyringprompter.hpp"
 
 #include <gio/gio.h>
+#include <glib-object.h>
 #include <glib.h>
+#include <glib/gmacros.h>
 #include <qlogging.h>
 #include <qloggingcategory.h>
+#include <qobject.h>
+#include <qstring.h>
+#include <qtmetamacros.h>
+
+#pragma push_macro("signals")
+#undef signals
+#include <gcr/gcr-prompt.h>
+#include <gcr/gcr-system-prompter.h>
+#pragma pop_macro("signals")
 
 #include "../../core/logcat.hpp"
+#include "gcrprompt.hpp"
 
 namespace {
 QS_LOGGING_CATEGORY(logKeyringPrompter, "quickshell.service.keyringprompter", QtWarningMsg);
@@ -21,7 +33,7 @@ constexpr int PROMPT_TIMEOUT_MS = 60000;
 namespace qs::service::keyringprompter {
 
 namespace {
-KeyringPrompter* prompterInstance = nullptr;
+KeyringPrompter* prompterInstance = nullptr; // NOLINT(cppcoreguidelines-avoid-non-const-global-variables)
 
 QString takeString(gchar* value) {
 	QString result = value != nullptr ? QString::fromUtf8(value) : QString();
